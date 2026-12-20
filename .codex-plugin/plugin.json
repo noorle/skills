@@ -1,6 +1,7 @@
 {
   "name": "noorle",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "description": "Discover Noorle products and build, operate and govern agents and plugins on Noorle Platform.",
   "author": {
     "name": "Noorle",

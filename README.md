@@ -54,3 +54,7 @@ Clients can select skills from their descriptions. You can also request one by n
 The initial command examples target Noorle CLI 1.0.1. Check the installed version's help and [Platform documentation](https://noorle.com/docs/llms.txt) when behavior changes.
 
 Run `python3 scripts/check.py` for metadata, catalog and README checks. Add `--cli` with the CLI installed to check command paths, flags and positional argument counts using help only. This does not validate API payloads, authorize actions or exercise live resources.
+
+## License
+
+[Apache License 2.0](LICENSE)
