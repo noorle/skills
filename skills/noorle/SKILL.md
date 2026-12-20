@@ -26,3 +26,6 @@ Skip the comparison when the product or task is already clear. Use the matching 
 - noorle-plugins for custom WebAssembly tools
 - noorle-governance for policies, approvals and denied calls
 - noorle-cli for profiles, account selection, scripting and command errors
+- noorle-workflows for drafts, bindings, releases and run diagnostics
+- noorle-mcp-gateways for customer tool endpoints and client authentication
+- noorle-routers for model selection, fallbacks and router versions

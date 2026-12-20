@@ -1,10 +1,24 @@
 # Noorle Skills
 
-Give your coding assistant instructions for choosing a Noorle product, building a hosted agent, turning an API into a tool and diagnosing approval decisions. Each skill is a standalone [Agent Skills](https://agentskills.io/) folder. Install all six or choose the ones you need.
+[![Validate skills](https://github.com/noorle/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/noorle/skills/actions/workflows/validate.yml)
+
+Nine [Agent Skills](https://agentskills.io/) help coding assistants choose a Noorle product and build on Noorle Platform. Start with a request like “Check my workflow draft for changes that could break the nightly run. Stop before publishing.”
+
+## Choose an integration
+
+| What you want to do | Use |
+| --- | --- |
+| Teach a coding assistant Noorle conventions | [Install these skills](#install) |
+| Look up current public examples and API references | [Docs MCP](#mcp-servers) |
+| Manage account resources from an assistant | [Management MCP](#mcp-servers) |
+| Build and package plugins or script deployments in CI | [Noorle CLI](https://noorle.com/docs/reference/cli/installation) |
+| Manage Platform resources from your application | [Management API](https://noorle.com/docs/reference/management-api/overview) |
+| Make your own tools available to MCP clients | [MCP gateways](https://noorle.com/docs/run/platform/mcp-gateway) |
+| Give a deployed agent a reusable procedure | [Hosted skills](https://noorle.com/docs/run/agents/skills) |
 
 ## Install
 
-Install the native plugin for Codex or Claude Code to get all six skills and both remote MCP servers. Choose the skills-only option if you want instructions without remote connections. The Noorle CLI is a separate install.
+Choose a native plugin for bundled MCP connections or install just the skill folders. The CLI is a separate install. Avoid installing the same skills twice in one client.
 
 ### Codex
 
@@ -24,7 +38,13 @@ Start a new session. Run `codex mcp list` to check for `noorle` and `noorle-docs
 
 Run `/reload-plugins` or restart Claude Code. Open `/mcp` and select the management server to authenticate. Claude Code may display the servers as `plugin:noorle:noorle` and `plugin:noorle:noorle-docs`.
 
-### Skills only
+### VS Code with GitHub Copilot
+
+In a version with [agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins) enabled, run **Chat: Install Plugin from Source** in the Command Palette and enter `https://github.com/noorle/skills`. Review the plugin and check for both servers in the MCP server list. If plugin installation is unavailable, use the skills-only option below.
+
+### Cursor, OpenCode, Pi and other skills clients
+
+For Cursor, install the skills in your current project with `gh skill install noorle/skills --all --agent cursor --scope project`. Substitute `github-copilot` or `opencode` for your client. For Pi, use `gh skill install noorle/skills --all --agent pi --scope user` for user-wide discovery. Open a trusted project and reload your client after installing. You can also use the interactive installer.
 
 ```sh
 npx skills add noorle/skills
@@ -36,7 +56,22 @@ Or use a GitHub CLI version with skill support. For example, install just the di
 gh skill install noorle/skills noorle --agent codex --scope project
 ```
 
-You can also copy any folder under [skills](skills/) into your client's skills directory.
+### Manual installation
+
+Copy each desired folder under [skills](skills/) into the directory below, keeping its name and SKILL.md together. These methods install instructions only.
+
+| Client | Directory | Scope |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` | Project |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | Project |
+| [VS Code / Copilot](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `.agents/skills/` | Project |
+| [Cursor](https://cursor.com/docs/context/skills) | `.agents/skills/` | Project |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.agents/skills/` | Project |
+| [Pi](https://github.com/earendil-works/pi) | `~/.pi/agent/skills/` | User |
+
+For example, the discovery skill in a Codex project lives at `.agents/skills/noorle/SKILL.md`.
+
+**Compatibility checks for 0.3.0** cover native installation in Codex and Claude Code, skill discovery in OpenCode and Pi, and GitHub CLI project installation for Cursor and Copilot. The VS Code plugin and Cursor editor instructions have not been tested in the editors.
 
 ## MCP servers
 
@@ -53,22 +88,27 @@ If management shows an authentication error, reconnect the server in your client
 
 See [Noorle’s privacy policy](https://noorle.com/privacy/).
 
-## Try a request
+## Skill catalog
 
-| Skill | Example |
-| --- | --- |
-| [noorle](skills/noorle/SKILL.md) | Should our support team use Works, build on Platform or work with Studio? |
-| [noorle-platform](skills/noorle-platform/SKILL.md) | Our app already runs an agent. How can it call Noorle tools over MCP? |
-| [noorle-cli](skills/noorle-cli/SKILL.md) | Show me how to list agents as JSON in a specific account without switching profiles. |
-| [noorle-agents](skills/noorle-agents/SKILL.md) | Help me add a plugin to an agent while preserving its current tools. |
-| [noorle-plugins](skills/noorle-plugins/SKILL.md) | Build a Rust inventory lookup plugin and stop at a local .npack archive. |
-| [noorle-governance](skills/noorle-governance/SKILL.md) | Why does this tool ask for approval in Playground but fail in Slack? |
+Clients use each skill's name and description to decide when to load its instructions. Ask in ordinary language or request a skill by name. Start with `noorle` when the product is unclear.
 
-Clients can select skills from their descriptions. You can also request one by name. For Platform operations, follow the [CLI installation guide](https://noorle.com/docs/reference/cli/installation) and verify the target account. Examples use shell variables such as `$AGENT` for resource names or IDs. Replace sample values and filenames with your own.
+| Skill | Useful for | Example request |
+| --- | --- | --- |
+| [noorle](skills/noorle/SKILL.md) | Product discovery | Should our team use Works, build on Platform or work with Studio? |
+| [noorle-platform](skills/noorle-platform/SKILL.md) | Architecture | Our app has an agent loop. Which parts can we keep? |
+| [noorle-cli](skills/noorle-cli/SKILL.md) | Profiles and scripting | List agents as JSON without switching profiles. |
+| [noorle-agents](skills/noorle-agents/SKILL.md) | Hosted agents and attachments | Add a plugin while preserving current tools. |
+| [noorle-plugins](skills/noorle-plugins/SKILL.md) | WASI development | Package a Rust inventory lookup locally. |
+| [noorle-workflows](skills/noorle-workflows/SKILL.md) | Drafts, bindings and durable runs | Why is my published workflow still running the old version? |
+| [noorle-mcp-gateways](skills/noorle-mcp-gateways/SKILL.md) | Client access and tool visibility | Why can’t my MCP client see the attached tool? |
+| [noorle-routers](skills/noorle-routers/SKILL.md) | Model selection and fallback policies | Limit one agent to a single model without changing the team default. |
+| [noorle-governance](skills/noorle-governance/SKILL.md) | Policy and approvals | Why does this call ask in Playground but fail in Slack? |
+
+Check the target account before a Platform operation. Examples use shell variables such as `$AGENT` for resource names or IDs. Replace sample values and filenames with your own.
 
 ## Maintaining the skills
 
-The initial command examples target Noorle CLI 1.0.1. Check the installed version's help and [Platform documentation](https://noorle.com/docs/llms.txt) when behavior changes.
+[GitHub Actions](.github/workflows/validate.yml) checks the examples against Noorle CLI 1.0.1 on pull requests and pushes to main. Check the installed version's help and [Platform documentation](https://noorle.com/docs/llms.txt) when behavior changes.
 
 Run `python3 scripts/check.py` for metadata, catalog, MCP configuration and README checks. Add `--cli` with the CLI installed to check command paths, flags and positional argument counts using help only. This does not validate API payloads, authorize actions or exercise live resources.
 

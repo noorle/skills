@@ -71,6 +71,8 @@ def main():
         require(f"`{name}` | `{url}`" in readme, f"Check README endpoint for {name}")
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     require(skills, "Missing skills")
+    catalog_names = re.findall(r"\]\(skills/([a-z0-9-]+)/SKILL\.md\)", readme)
+    require(sorted(catalog_names) == [p.name for p in skills], "README catalog and skill folders differ")
     commands = set()
     for folder in skills:
         file = folder / "SKILL.md"

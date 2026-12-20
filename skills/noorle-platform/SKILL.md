@@ -27,18 +27,8 @@ When available, use noorle-docs to look up current public documentation. Send on
 3. For a gateway, inspect `noorle gateway get "$GATEWAY"` and `noorle gateway attachments "$GATEWAY"`. Check client authentication, tool presentation and policy before exposing tools. Gateway attachment writes replace the whole selection of one kind. Verify the resulting tools from the intended client.
 4. For agents use noorle-agents. For an action requiring sign-off use noorle-governance. Identify the person who can answer before choosing an unattended trigger.
 
-## Review a workflow draft
+## Continue with the selected resource
 
-Check the profile and account with `noorle whoami`. These commands inspect or test the server-side draft. Use a representative input file without live credentials.
-
-```sh
-noorle workflow get "$WORKFLOW"
-noorle workflow declarations "$WORKFLOW"
-noorle workflow bindings "$WORKFLOW"
-noorle workflow compile "$WORKFLOW"
-noorle workflow dry-run "$WORKFLOW" --input sample.yaml
-```
-
-Resolve missing bindings before publishing. A dry run cannot prove live downstream effects. Pushing writes a draft, publishing creates a version and activation selects the version that runs. When updating, compare with `noorle workflow diff "$WORKFLOW" "$VERSION"` and confirm the intended version after activation.
-
-See [Noorle Platform](https://noorle.com/docs), [gateway behavior](https://noorle.com/docs/run/platform/mcp-gateway) and [workflow approvals](https://noorle.com/docs/run/workflows/human-in-the-loop).
+- Use noorle-workflows for draft revisions, bindings, dry runs and explicit version activation. [Workflow guide](https://noorle.com/docs/run/workflows/overview)
+- Use noorle-mcp-gateways for client authentication, tool visibility and approval eligibility. [Gateway guide](https://noorle.com/docs/run/platform/mcp-gateway)
+- Use noorle-routers to select models and review the impact of changing a shared policy. [Router guide](https://noorle.com/docs/run/platform/routers)

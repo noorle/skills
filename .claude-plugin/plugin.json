@@ -1,8 +1,8 @@
 {
   "name": "noorle",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "Apache-2.0",
-  "description": "Explore Noorle products, search live documentation and manage Noorle Platform with six skills and two remote MCP servers.",
+  "description": "Explore Noorle products, search live documentation and manage Noorle Platform with nine skills and two remote MCP servers.",
   "author": {
     "name": "Noorle",
     "url": "https://noorle.com/"

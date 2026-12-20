@@ -1,0 +1,34 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check plugin catalogs, skill metadata and MCP configuration
+        run: python3 scripts/check.py
+      - name: Install verified Noorle CLI 1.0.1
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/noorle/cli-releases/releases/download/v1.0.1/noorle-linux-x64 -o noorle
+          echo '0552d4908d88fc245e81939eeefc69d8bdbe6c168a078efcb5cdec466ffe6703  noorle' | sha256sum -c -
+          chmod +x noorle
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Validate examples against CLI help
+        run: |
+          noorle --version
+          python3 scripts/check.py --cli
