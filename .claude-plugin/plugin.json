@@ -1,0 +1,11 @@
+{
+  "name": "noorle",
+  "version": "0.1.0",
+  "description": "Discover Noorle products and build, operate and govern agents and plugins on Noorle Platform.",
+  "author": {
+    "name": "Noorle",
+    "url": "https://noorle.com/"
+  },
+  "homepage": "https://noorle.com/docs",
+  "repository": "https://github.com/noorle/skills"
+}

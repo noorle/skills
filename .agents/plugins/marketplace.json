@@ -1,0 +1,20 @@
+{
+  "name": "noorle",
+  "interface": {
+    "displayName": "Noorle"
+  },
+  "plugins": [
+    {
+      "name": "noorle",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/noorle/skills.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

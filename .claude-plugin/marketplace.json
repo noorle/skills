@@ -1,0 +1,15 @@
+{
+  "name": "noorle",
+  "owner": {
+    "name": "Noorle",
+    "url": "https://noorle.com/"
+  },
+  "plugins": [
+    {
+      "name": "noorle",
+      "source": "./",
+      "description": "Discover Noorle products and build, operate and govern agents and plugins on Noorle Platform."
+    }
+  ],
+  "description": "Discover Noorle products and build, operate and govern agents and plugins on Noorle Platform."
+}
