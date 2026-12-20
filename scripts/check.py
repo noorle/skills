@@ -56,9 +56,19 @@ def main():
         plugin = json.loads((ROOT / folder / "plugin.json").read_text())
         catalog = json.loads((ROOT / market / "marketplace.json").read_text())
         require(catalog["name"] == plugin["name"] == catalog["plugins"][0]["name"], folder)
+        require(plugin.get("mcpServers") == "./.mcp.json", f"{folder} must load .mcp.json")
         plugins.append((plugin["name"], plugin["version"]))
     require(plugins[0] == plugins[1], "Plugin names or versions differ")
     readme = (ROOT / "README.md").read_text()
+    endpoints = {
+        "noorle": "https://mcp.noorle.com/mcp",
+        "noorle-docs": "https://noorle.com/docs/mcp",
+    }
+    config = json.loads((ROOT / ".mcp.json").read_text())
+    expected = {name: {"type": "http", "url": url} for name, url in endpoints.items()}
+    require(config == {"mcpServers": expected}, "Unexpected MCP transport, endpoint or settings")
+    for name, url in endpoints.items():
+        require(f"`{name}` | `{url}`" in readme, f"Check README endpoint for {name}")
     skills = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
     require(skills, "Missing skills")
     commands = set()
@@ -70,7 +80,7 @@ def main():
         require(10 <= len(header[2]) <= 200 and len(header[3].encode()) <= 32768, file)
         require(str(file.relative_to(ROOT)) in readme, f"Missing README entry for {folder}")
         commands.update(re.findall(r"(?:^|`)(noorle [^`\n]+)", content, re.M))
-    print(f"Checked {len(skills)} skills and both plugin catalogs")
+    print(f"Checked {len(skills)} skills, both plugin catalogs and MCP endpoints")
     if args.cli:
         for command in sorted(commands):
             check_command(command)

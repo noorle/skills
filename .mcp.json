@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "noorle": {
+      "type": "http",
+      "url": "https://mcp.noorle.com/mcp"
+    },
+    "noorle-docs": {
+      "type": "http",
+      "url": "https://noorle.com/docs/mcp"
+    }
+  }
+}

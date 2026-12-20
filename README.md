@@ -4,7 +4,7 @@ Give your coding assistant instructions for choosing a Noorle product, building 
 
 ## Install
 
-Pick one method. The plugins bundle instructions only. They do not install the Noorle CLI, sign in, register an MCP server or change your Platform account.
+Install the native plugin for Codex or Claude Code to get all six skills and both remote MCP servers. Choose the skills-only option if you want instructions without remote connections. The Noorle CLI is a separate install.
 
 ### Codex
 
@@ -13,7 +13,7 @@ codex plugin marketplace add noorle/skills
 codex plugin add noorle@noorle
 ```
 
-Start a new Codex session after installation.
+Start a new session. Run `codex mcp list` to check for `noorle` and `noorle-docs`. To connect a Platform account, run `codex mcp login noorle` and complete the browser sign-in.
 
 ### Claude Code
 
@@ -22,7 +22,9 @@ Start a new Codex session after installation.
 /plugin install noorle@noorle
 ```
 
-### Other Agent Skills clients
+Run `/reload-plugins` or restart Claude Code. Open `/mcp` and select the management server to authenticate. Claude Code may display the servers as `plugin:noorle:noorle` and `plugin:noorle:noorle-docs`.
+
+### Skills only
 
 ```sh
 npx skills add noorle/skills
@@ -35,6 +37,21 @@ gh skill install noorle/skills noorle --agent codex --scope project
 ```
 
 You can also copy any folder under [skills](skills/) into your client's skills directory.
+
+## MCP servers
+
+Both plugins load the same [.mcp.json](.mcp.json). Each server uses Streamable HTTP.
+
+| Server | Endpoint | Purpose | Access |
+| --- | --- | --- | --- |
+| `noorle` | `https://mcp.noorle.com/mcp` | Manage Platform resources in the account selected during sign-in. | OAuth. Review the account and requested permissions before granting access. |
+| `noorle-docs` | `https://noorle.com/docs/mcp` | Search current documentation and read reference pages. | Public. Keep credentials and private account data out of queries. |
+
+**Check the connection.** Ask “Use Noorle Docs to find the command that builds a plugin and link the source.” Then, after signing in, try “Use Noorle management MCP to list my agents without changing anything.” The first request works independently of Platform sign-in.
+
+If management shows an authentication error, reconnect the server in your client. A missing endpoint (HTTP 404) means the route is unavailable. Check service availability before retrying. A CLI sign-in does not authenticate the plugin. These servers are separate from the MCP gateways you create for your own tools.
+
+See [Noorle’s privacy policy](https://noorle.com/privacy/).
 
 ## Try a request
 
@@ -53,7 +70,7 @@ Clients can select skills from their descriptions. You can also request one by n
 
 The initial command examples target Noorle CLI 1.0.1. Check the installed version's help and [Platform documentation](https://noorle.com/docs/llms.txt) when behavior changes.
 
-Run `python3 scripts/check.py` for metadata, catalog and README checks. Add `--cli` with the CLI installed to check command paths, flags and positional argument counts using help only. This does not validate API payloads, authorize actions or exercise live resources.
+Run `python3 scripts/check.py` for metadata, catalog, MCP configuration and README checks. Add `--cli` with the CLI installed to check command paths, flags and positional argument counts using help only. This does not validate API payloads, authorize actions or exercise live resources.
 
 ## License
 

@@ -1,12 +1,14 @@
 {
   "name": "noorle",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "Apache-2.0",
-  "description": "Discover Noorle products and build, operate and govern agents and plugins on Noorle Platform.",
+  "description": "Explore Noorle products, search live documentation and manage Noorle Platform with six skills and two remote MCP servers.",
   "author": {
     "name": "Noorle",
     "url": "https://noorle.com/"
   },
   "homepage": "https://noorle.com/docs",
-  "repository": "https://github.com/noorle/skills"
+  "privacyPolicyUrl": "https://noorle.com/privacy/",
+  "repository": "https://github.com/noorle/skills",
+  "mcpServers": "./.mcp.json"
 }

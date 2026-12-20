@@ -16,6 +16,10 @@ Start with what the caller already owns. Preserve its orchestration if it only n
 
 For a recurring task, use agent automations for scheduled agent work, check-ins or watchers. Use workflow automation for a scheduled process with defined steps. Check the actual trigger and how any required approval will be delivered.
 
+## Use the installed tools
+
+When available, use noorle-docs to look up current public documentation. Send only public search terms. Use the noorle management server for supported account operations. Inspect the offered tools and confirm the selected account and requested scope before writes. If a tool is missing, check the CLI or management API for the operation. Verify the target account again when switching clients. A customer MCP gateway exposes the tools its owner selected and has its own authentication.
+
 ## Choose capabilities
 
 1. Check existing resources with `noorle plugin builtins`, `noorle connector list` and `noorle plugin list`. Prefer an existing connector for a supported external service. Use noorle-plugins when custom code must run as a WASI component.
