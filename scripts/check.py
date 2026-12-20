@@ -52,13 +52,23 @@ def main():
     parser.add_argument("--cli", action="store_true", help="Check command paths, flags and arity")
     args = parser.parse_args()
     plugins = []
-    for folder, market in [(".claude-plugin", ".claude-plugin"), (".codex-plugin", ".agents/plugins")]:
+    for folder, market in [
+        (".claude-plugin", ".claude-plugin"),
+        (".codex-plugin", ".agents/plugins"),
+        (".cursor-plugin", None),
+    ]:
         plugin = json.loads((ROOT / folder / "plugin.json").read_text())
-        catalog = json.loads((ROOT / market / "marketplace.json").read_text())
-        require(catalog["name"] == plugin["name"] == catalog["plugins"][0]["name"], folder)
+        if market:
+            catalog = json.loads((ROOT / market / "marketplace.json").read_text())
+            require(catalog["name"] == plugin["name"] == catalog["plugins"][0]["name"], folder)
+        if folder == ".cursor-plugin":
+            require((ROOT / plugin["logo"]).is_file(), "Missing Cursor logo")
+        if folder in (".codex-plugin", ".cursor-plugin"):
+            require(plugin.get("skills") == "./skills/", f"{folder} must load ./skills/")
+        require(plugin.get("homepage") == "https://noorle.com/platform/", f"Check homepage in {folder}")
         require(plugin.get("mcpServers") == "./.mcp.json", f"{folder} must load .mcp.json")
         plugins.append((plugin["name"], plugin["version"]))
-    require(plugins[0] == plugins[1], "Plugin names or versions differ")
+    require(len(set(plugins)) == 1, "Plugin names or versions differ")
     readme = (ROOT / "README.md").read_text()
     endpoints = {
         "noorle": "https://mcp.noorle.com/mcp",
@@ -82,7 +92,7 @@ def main():
         require(10 <= len(header[2]) <= 200 and len(header[3].encode()) <= 32768, file)
         require(str(file.relative_to(ROOT)) in readme, f"Missing README entry for {folder}")
         commands.update(re.findall(r"(?:^|`)(noorle [^`\n]+)", content, re.M))
-    print(f"Checked {len(skills)} skills, both plugin catalogs and MCP endpoints")
+    print(f"Checked {len(skills)} skills, {len(plugins)} plugin manifests, both catalogs and MCP endpoints")
     if args.cli:
         for command in sorted(commands):
             check_command(command)

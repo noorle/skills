@@ -42,9 +42,17 @@ Run `/reload-plugins` or restart Claude Code. Open `/mcp` and select the managem
 
 In a version with [agent plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins) enabled, run **Chat: Install Plugin from Source** in the Command Palette and enter `https://github.com/noorle/skills`. Review the plugin and check for both servers in the MCP server list. If plugin installation is unavailable, use the skills-only option below.
 
-### Cursor, OpenCode, Pi and other skills clients
+### Cursor
 
-For Cursor, install the skills in your current project with `gh skill install noorle/skills --all --agent cursor --scope project`. Substitute `github-copilot` or `opencode` for your client. For Pi, use `gh skill install noorle/skills --all --agent pi --scope user` for user-wide discovery. Open a trusted project and reload your client after installing. You can also use the interactive installer.
+The [Cursor plugin manifest](.cursor-plugin/plugin.json) bundles all nine skills and both MCP connections. To install the skills alone, use the command below. The GitHub CLI copies skill folders without registering MCP servers.
+
+```sh
+gh skill install noorle/skills --all --agent cursor --scope project
+```
+
+### OpenCode, Pi and other skills clients
+
+For GitHub Copilot or OpenCode, replace `cursor` in the command above with `github-copilot` or `opencode`. For Pi, use `gh skill install noorle/skills --all --agent pi --scope user` for user-wide discovery. Open a trusted project and reload your client after installing. You can also use the interactive installer.
 
 ```sh
 npx skills add noorle/skills
@@ -75,7 +83,7 @@ For example, the discovery skill in a Codex project lives at `.agents/skills/noo
 
 ## MCP servers
 
-Both plugins load the same [.mcp.json](.mcp.json). Each server uses Streamable HTTP.
+The Codex, Claude Code and [Cursor](.cursor-plugin/plugin.json) manifests all point to the same [.mcp.json](.mcp.json). Each server uses Streamable HTTP.
 
 | Server | Endpoint | Purpose | Access |
 | --- | --- | --- | --- |
