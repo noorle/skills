@@ -87,7 +87,7 @@ The Codex, Claude Code and [Cursor](.cursor-plugin/plugin.json) manifests all po
 
 | Server | Endpoint | Purpose | Access |
 | --- | --- | --- | --- |
-| `noorle` | `https://mcp.noorle.com/mcp` | Create, update, publish, activate/deactivate, cancel, and delete Platform resources (agents, skills, workflows, triggers, plugins, routers, and MCP gateways) in the account selected during sign-in. | OAuth. Review the account and requested permissions before granting access. |
+| `noorle` | `https://mcp.noorle.com/mcp` | Create, update and delete agents and skills, edit workflow drafts, cancel workflow runs, and inspect activity and usage in the account selected during sign-in. | OAuth. Review the account and requested permissions before granting access. |
 | `noorle-docs` | `https://noorle.com/docs/mcp` | Search current documentation and read reference pages. | Public. Keep credentials and private account data out of queries. |
 
 **Check the connection.** Ask “Use Noorle Docs to find the command that builds a plugin and link the source.” Then, after signing in, try “Use Noorle management MCP to list my agents without changing anything.” The first request works independently of Platform sign-in.
