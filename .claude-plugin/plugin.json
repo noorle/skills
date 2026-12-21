@@ -2,7 +2,7 @@
   "name": "noorle",
   "version": "0.3.1",
   "license": "Apache-2.0",
-  "description": "Explore Noorle products, search live documentation and manage Noorle Platform with nine skills and two remote MCP servers.",
+  "description": "Explore Noorle products and search live documentation with nine skills and two remote MCP servers; the noorle management MCP server can create, update, publish, activate/deactivate, cancel, and delete Platform resources (agents, skills, workflows, triggers, plugins, routers, and MCP gateways) in the account selected during sign-in.",
   "author": {
     "name": "Noorle",
     "url": "https://noorle.com/"
