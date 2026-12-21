@@ -116,9 +116,9 @@ Check the target account before a Platform operation. Examples use shell variabl
 
 ## Maintaining the skills
 
-[GitHub Actions](.github/workflows/validate.yml) checks the examples against Noorle CLI 1.0.1 on pull requests and pushes to main. Check the installed version's help and [Platform documentation](https://noorle.com/docs/llms.txt) when behavior changes.
+[GitHub Actions](.github/workflows/validate.yml) checks plugin manifests, catalogs, image assets, MCP configuration, skill metadata and README links on pull requests, pushes to main and version tags. You can also [run the workflow manually](https://github.com/noorle/skills/actions/workflows/validate.yml).
 
-Run `python3 scripts/check.py` for metadata, catalog, MCP configuration and README checks. Add `--cli` with the CLI installed to check command paths, flags and positional argument counts using help only. This does not validate API payloads, authorize actions or exercise live resources.
+The workflow uses Noorle CLI 1.0.1 help to check command paths, flags and positional argument counts. It never executes the examples or calls a Platform account. Check the installed version’s help and [Platform documentation](https://noorle.com/docs/llms.txt) for API payloads and current behavior.
 
 ## License
 
